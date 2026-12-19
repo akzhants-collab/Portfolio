@@ -8,17 +8,18 @@ import { CloseIcon, MenuIcon, SearchIcon } from "./Icons";
 
 const links = [
   { label: "Home", href: "/" },
-  { label: "Destinations", href: "/" },
+  { label: "Destinations", href: "/destinations" },
   { label: "Tours", href: "/tours" },
-  { label: "Hot deals", href: "/#deals" },
-  { label: "About", href: "/#about" },
-  { label: "Contacts", href: "/#contacts" },
+  { label: "Hot deals", href: "/deals" },
+  { label: "About", href: "/about" },
+  { label: "Contacts", href: "/contacts" },
 ];
 
 export default function Header() {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
-  const current = pathname.startsWith("/tours") ? "Tours" : pathname === "/" ? "Home" : "";
+  const current =
+    pathname === "/" ? "Home" : links.find((l) => l.href !== "/" && pathname.startsWith(l.href))?.label ?? "";
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";

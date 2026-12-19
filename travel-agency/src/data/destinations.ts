@@ -128,3 +128,72 @@ export const destinations: Destination[] = [
 ];
 
 export const formatPrice = (usd: number) => `$${usd.toLocaleString("en-US")}`;
+
+export interface DestinationFacts {
+  /** Best months to travel, 1–12. */
+  bestMonths: number[];
+  bestTime: string;
+  /** Approximate flight time from Almaty. */
+  flight: string;
+  climate: string;
+  highlights: string[];
+}
+
+export const destinationFacts: Record<string, DestinationFacts> = {
+  rome: {
+    bestMonths: [4, 5, 6, 9, 10],
+    bestTime: "Apr – Jun, Sep – Oct",
+    flight: "~8 h, 1 stop",
+    climate: "+18…+28 °C",
+    highlights: ["Colosseum", "Vatican", "Trevi Fountain"],
+  },
+  "phu-quoc": {
+    bestMonths: [11, 12, 1, 2, 3, 4],
+    bestTime: "Nov – Apr",
+    flight: "~8 h, 1 stop",
+    climate: "+27…+32 °C",
+    highlights: ["Sao Beach", "Hon Thom cable car", "Night market"],
+  },
+  bali: {
+    bestMonths: [4, 5, 6, 7, 8, 9, 10],
+    bestTime: "Apr – Oct",
+    flight: "~10 h, 1 stop",
+    climate: "+26…+31 °C",
+    highlights: ["Ubud rice terraces", "Uluwatu", "Lempuyang"],
+  },
+  cappadocia: {
+    bestMonths: [4, 5, 6, 9, 10],
+    bestTime: "Apr – Jun, Sep – Oct",
+    flight: "~7 h, 1 stop",
+    climate: "+15…+28 °C",
+    highlights: ["Balloon flight", "Cave hotels", "Istanbul"],
+  },
+  dubai: {
+    bestMonths: [11, 12, 1, 2, 3],
+    bestTime: "Nov – Mar",
+    flight: "~4 h direct",
+    climate: "+24…+30 °C",
+    highlights: ["Burj Khalifa", "Desert safari", "Jumeirah"],
+  },
+  maldives: {
+    bestMonths: [11, 12, 1, 2, 3, 4],
+    bestTime: "Nov – Apr",
+    flight: "~7 h, 1 stop",
+    climate: "+28…+31 °C",
+    highlights: ["Water villas", "House reef", "Sandbank dinner"],
+  },
+  krabi: {
+    bestMonths: [11, 12, 1, 2, 3, 4],
+    bestTime: "Nov – Apr",
+    flight: "~8 h, 1 stop",
+    climate: "+27…+33 °C",
+    highlights: ["Railay", "Phi Phi islands", "Four islands"],
+  },
+  giza: {
+    bestMonths: [10, 11, 12, 1, 2, 3, 4],
+    bestTime: "Oct – Apr",
+    flight: "~6 h, 1 stop",
+    climate: "+20…+29 °C",
+    highlights: ["Pyramids", "Egyptian Museum", "Red Sea reefs"],
+  },
+};

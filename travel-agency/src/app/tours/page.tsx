@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { Suspense } from "react";
+import Footer from "@/components/Footer";
 import TourCatalog from "@/components/TourCatalog";
 import { COUNTRIES, tours } from "@/data/tours";
 
@@ -37,6 +38,7 @@ export default function ToursPage() {
           <TourCatalog />
         </Suspense>
       </section>
+      <Footer />
     </>
   );
 }
