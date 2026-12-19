@@ -409,7 +409,7 @@ function TitleBlock({
           <ArrowRight width={18} height={18} className="transition-transform group-hover:translate-x-1" />
         </button>
         <Link
-          href="/#tours"
+          href="/tours"
           className="hidden rounded-full border-[1.5px] border-white/70 px-7 py-[15px] text-[13px] font-semibold uppercase tracking-[0.08em] transition-colors hover:bg-white hover:text-ink-950 sm:block"
         >
           All tours

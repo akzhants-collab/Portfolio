@@ -18,7 +18,11 @@ export interface Departure {
   seatsLeft: number;
 }
 
+export const TOUR_TYPES = ["Beach", "City", "Culture", "Adventure", "Luxury"] as const;
+export type TourType = (typeof TOUR_TYPES)[number];
+
 export interface TourDetails {
+  types: TourType[];
   summary: string;
   meals: string;
   included: string[];
@@ -41,6 +45,7 @@ const SNORKEL = img("1544551763-46a013bb70d5");
 
 const details: Record<string, TourDetails> = {
   rome: {
+    types: ["City", "Culture"],
     summary:
       "Seven nights in the Eternal City: a skip-the-line visit to the Colosseum and Roman Forum, the Vatican Museums and the Sistine Chapel, a day trip to Venice by high-speed train and a cooking class with a local chef.",
     meals: "Breakfast",
@@ -74,6 +79,7 @@ const details: Record<string, TourDetails> = {
     ],
   },
   "phu-quoc": {
+    types: ["Beach"],
     summary:
       "Ten nights on Vietnam's pearl island: lazy days on Sao Beach, a ride on the longest sea cable car in the world to Hon Thom, snorkeling around the An Thoi islands and fresh seafood at the night market.",
     meals: "Breakfast and dinner",
@@ -107,6 +113,7 @@ const details: Record<string, TourDetails> = {
     ],
   },
   bali: {
+    types: ["Beach", "Culture", "Adventure"],
     summary:
       "Ten nights between the jungle and the ocean: the lake temple of Ulun Danu Beratan, the Gates of Heaven at Lempuyang, the Tegallalang rice terraces in Ubud and sunsets over the cliffs of Uluwatu.",
     meals: "Breakfast",
@@ -140,6 +147,7 @@ const details: Record<string, TourDetails> = {
     ],
   },
   cappadocia: {
+    types: ["Adventure", "Culture", "City"],
     summary:
       "Five nights in Turkey: two days in Istanbul with the Blue Mosque and a Bosphorus cruise, then Cappadocia with a sunrise balloon flight, a night in a cave hotel and the underground city of Derinkuyu.",
     meals: "Breakfast",
@@ -173,6 +181,7 @@ const details: Record<string, TourDetails> = {
     ],
   },
   dubai: {
+    types: ["City", "Beach", "Luxury"],
     summary:
       "Six nights of skyscrapers, sea and sand: the observation deck of the Burj Khalifa at sunset, a desert safari with dinner under the stars, a day at a Jumeirah beach club and the Dubai Fountain show.",
     meals: "Breakfast",
@@ -206,6 +215,7 @@ const details: Record<string, TourDetails> = {
     ],
   },
   maldives: {
+    types: ["Beach", "Luxury"],
     summary:
       "Seven nights in an overwater villa in the South Malé Atoll: a seaplane transfer, snorkeling with turtles on the house reef, a sunset dolphin cruise and a private dinner on a sandbank.",
     meals: "All inclusive",
@@ -239,6 +249,7 @@ const details: Record<string, TourDetails> = {
     ],
   },
   krabi: {
+    types: ["Beach", "Adventure"],
     summary:
       "Nine nights on the Andaman coast: the limestone cliffs of Railay, a longtail boat to the Phi Phi islands and Maya Bay, kayaking in the mangroves and Thai cooking with a local family.",
     meals: "Breakfast",
@@ -272,6 +283,7 @@ const details: Record<string, TourDetails> = {
     ],
   },
   giza: {
+    types: ["Culture", "Beach", "Adventure"],
     summary:
       "Eight nights from the desert to the sea: the Pyramids of Giza and the Sphinx, the Egyptian Museum and old Cairo, then a resort in Hurghada with diving on the coral reefs of the Red Sea.",
     meals: "All inclusive in Hurghada",
@@ -306,11 +318,32 @@ const details: Record<string, TourDetails> = {
   },
 };
 
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
 export const tours: Tour[] = destinations.map((d) => ({ ...d, ...details[d.slug] }));
 
 export const getTour = (slug: string) => tours.find((t) => t.slug === slug);
 
-const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+export const COUNTRIES = tours.map((t) => t.country);
+export const MIN_PRICE = Math.floor(Math.min(...tours.map((t) => t.price)) / 100) * 100;
+export const MAX_PRICE = Math.ceil(Math.max(...tours.map((t) => t.price)) / 100) * 100;
+
+/** Months (YYYY-MM) that have at least one departure, in order. */
+export const DEPARTURE_MONTHS = [...new Set(tours.flatMap((t) => t.departures.map((d) => d.start.slice(0, 7))))].sort();
+
+export const monthLabel = (ym: string) => {
+  const [y, m] = ym.split("-").map(Number);
+  return `${MONTHS[m - 1]} ${y}`;
+};
+
+export const DURATIONS = [
+  { id: "short", label: "Up to 6 nights", test: (n: number) => n <= 6 },
+  { id: "week", label: "7–9 nights", test: (n: number) => n >= 7 && n <= 9 },
+  { id: "long", label: "10+ nights", test: (n: number) => n >= 10 },
+] as const;
+
+/** The next departure of a tour and its price. */
+export const nextDeparture = (t: Tour) => [...t.departures].sort((a, b) => a.start.localeCompare(b.start))[0];
 
 /** "Feb 03" style label for an ISO date, independent of time zone. */
 export function formatDay(iso: string, addDays = 0) {

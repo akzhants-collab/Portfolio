@@ -75,3 +75,14 @@ body {
   -webkit-backdrop-filter: blur(18px);
   border: 1px solid rgb(255 255 255 / 0.15);
 }
+
+/* Two-thumb price slider */
+input[type="range"].range {
+  @apply pointer-events-none absolute inset-x-0 h-1.5 w-full appearance-none bg-transparent;
+}
+input[type="range"].range::-webkit-slider-thumb {
+  @apply pointer-events-auto h-5 w-5 cursor-pointer appearance-none rounded-full border-2 border-ink-950 bg-accent-400 shadow-md;
+}
+input[type="range"].range::-moz-range-thumb {
+  @apply pointer-events-auto h-5 w-5 cursor-pointer rounded-full border-2 border-ink-950 bg-accent-400 shadow-md;
+}

@@ -8,8 +8,8 @@ import { CloseIcon, MenuIcon, SearchIcon } from "./Icons";
 
 const links = [
   { label: "Home", href: "/" },
-  { label: "Destinations", href: "/#destinations" },
-  { label: "Tours", href: "/#tours" },
+  { label: "Destinations", href: "/" },
+  { label: "Tours", href: "/tours" },
   { label: "Hot deals", href: "/#deals" },
   { label: "About", href: "/#about" },
   { label: "Contacts", href: "/#contacts" },
