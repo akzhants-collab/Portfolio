@@ -14,6 +14,10 @@ A travel agency website built with **Next.js 16**, **React 19**, **TypeScript** 
 - **Tour pages** with their own URL (`/tours/rome`, `/tours/bali`, ...): the cards fly up into a strip and the tour details rise in underneath, without reloading the page
 - Tour details: what is included, departure dates with prices and seats left, photo gallery with a full-screen viewer, hotel and a day-by-day itinerary
 - **Tour catalog** (`/tours`) with search, filters by country, holiday type, departure month, duration and price, and sorting. Filters are kept in the URL, so links like `/tours?type=Beach&month=2027-02` can be shared. Mobile filters open in a bottom sheet
+- **Booking in steps** (`/tours/rome/book`): the card strip flies off the top of the screen and the background blurs. Dates in a calendar with prices, travelers, departure city, hotel class, room, meal plan and add-ons, contact form with validation, payment option and a confirmation with a booking reference
+- Live price summary with every line of the calculation, early booking savings and a price lock timer
+- **Tour request form** (`/request`): destinations, month, length, budget, travelers and contact method; opened from the header or prefilled from a tour page
+- Bookings and requests are saved in the browser (demo, no backend)
 - Tour pages are statically generated, with their own title and description for SEO
 - Respects the "reduce motion" system setting
 

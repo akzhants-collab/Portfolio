@@ -1,11 +1,20 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { formatPrice } from "@/data/destinations";
 import { formatDay, type Departure } from "@/data/tours";
 import { ArrowRight } from "./Icons";
 
-export default function Departures({ departures, nights }: { departures: Departure[]; nights: number }) {
+export default function Departures({
+  slug,
+  departures,
+  nights,
+}: {
+  slug: string;
+  departures: Departure[];
+  nights: number;
+}) {
   const cheapest = departures.reduce((best, d, i) => (d.price < departures[best].price ? i : best), 0);
   const [selected, setSelected] = useState(cheapest);
   const current = departures[selected];
@@ -46,19 +55,20 @@ export default function Departures({ departures, nights }: { departures: Departu
       </p>
 
       <div className="mt-7 flex flex-wrap items-center gap-3">
-        <button
-          type="button"
+        <Link
+          href={`/tours/${slug}/book?date=${current.start}`}
+          scroll={false}
           className="group flex items-center gap-2 rounded-full bg-accent-400 px-7 py-4 text-sm font-bold text-ink-950 transition-colors hover:bg-accent-300"
         >
           Book this tour
           <ArrowRight width={18} height={18} className="transition-transform group-hover:translate-x-1" />
-        </button>
-        <button
-          type="button"
+        </Link>
+        <Link
+          href={`/request?tour=${slug}`}
           className="rounded-full border-[1.5px] border-white/70 px-6 py-[15px] text-[13px] font-semibold uppercase tracking-[0.08em] transition-colors hover:bg-white hover:text-ink-950"
         >
           Leave a request
-        </button>
+        </Link>
         <div className="ml-2">
           <p className="text-xs text-white/60">per person, {formatDay(current.start)}</p>
           <p key={current.start} className="rise text-[30px] font-bold leading-tight">

@@ -25,12 +25,12 @@ export default function Explorer({ children }: { children: React.ReactNode }) {
   const router = useRouter();
   const routeSlug = pathname.match(/^\/tours\/([^/]+)/)?.[1];
   const routeIndex = routeSlug ? destinations.findIndex((d) => d.slug === routeSlug) : -1;
-  const mode = routeIndex >= 0 ? "details" : "hero";
+  const mode = routeIndex < 0 ? "hero" : /\/book\/?$/.test(pathname) ? "book" : "details";
 
   const [heroIndex, setHeroIndex] = useState(routeIndex >= 0 ? routeIndex : 0);
   // Coming back from a tour page, the slider continues from that tour.
   if (routeIndex >= 0 && routeIndex !== heroIndex) setHeroIndex(routeIndex);
-  const active = mode === "details" ? routeIndex : heroIndex;
+  const active = mode === "hero" ? heroIndex : routeIndex;
 
   const [paused, setPaused] = useState(false);
   const [hovering, setHovering] = useState(false);
@@ -140,6 +140,7 @@ export default function Explorer({ children }: { children: React.ReactNode }) {
   const current = destinations[active];
   const queue = Array.from({ length: total }, (_, k) => destinations[(active + k) % total]);
   const hero = mode === "hero";
+  const book = mode === "book";
 
   const toggleLike = () =>
     setLiked((s) => {
@@ -166,7 +167,11 @@ export default function Explorer({ children }: { children: React.ReactNode }) {
       }}
     >
       {/* Background photos, cross-faded. Fixed on tour pages so the page can scroll over them. */}
-      <div className={`${hero ? "absolute" : "fixed"} inset-0 overflow-hidden`}>
+      <div
+        className={`${hero ? "absolute" : "fixed"} inset-0 overflow-hidden transition-[filter,transform] duration-700 ${
+          book ? "scale-105 blur-md" : ""
+        }`}
+      >
         {destinations.map((d, i) => (
           <div
             key={d.slug}
@@ -192,7 +197,9 @@ export default function Explorer({ children }: { children: React.ReactNode }) {
         <div className="absolute inset-0 bg-[linear-gradient(0deg,rgba(0,0,0,.65)_0%,rgba(0,0,0,0)_45%)]" />
         <div className="absolute inset-x-0 top-0 h-40 bg-[linear-gradient(180deg,rgba(0,0,0,.6),rgba(0,0,0,0))]" />
         <div
-          className={`absolute inset-0 bg-ink-950/60 transition-opacity duration-700 ${hero ? "opacity-0" : "opacity-100"}`}
+          className={`absolute inset-0 transition-[opacity,background-color] duration-700 ${
+            hero ? "opacity-0" : "opacity-100"
+          } ${book ? "bg-ink-950/75" : "bg-ink-950/60"}`}
         />
       </div>
 
@@ -224,17 +231,23 @@ export default function Explorer({ children }: { children: React.ReactNode }) {
         className={
           hero
             ? "absolute bottom-[96px] left-5 z-20 flex gap-3 sm:left-8 lg:bottom-[19%] lg:left-1/2 lg:gap-[22px]"
-            : "absolute inset-x-0 top-[80px] z-20 flex items-center gap-3 overflow-x-auto px-5 py-2 [scrollbar-width:none] sm:px-8 lg:top-[92px] lg:gap-3.5 lg:px-16"
+            : `absolute inset-x-0 top-[80px] z-20 flex items-center gap-3 px-5 py-2 [scrollbar-width:none] sm:px-8 lg:top-[92px] lg:gap-3.5 lg:px-16 ${
+                book ? "pointer-events-none overflow-visible" : "overflow-x-auto"
+              }`
         }
         onMouseEnter={() => setHovering(true)}
         onMouseLeave={() => setHovering(false)}
+        inert={book}
+        aria-hidden={book || undefined}
       >
         {!hero && (
           <button
             type="button"
             onClick={backHome}
             aria-label="Back to all destinations"
-            className="rise grid h-11 w-11 flex-none place-items-center rounded-full border-[1.5px] border-white/60 transition-colors hover:border-accent-400 hover:bg-accent-400 hover:text-ink-950"
+            className={`rise grid h-11 w-11 flex-none place-items-center rounded-full border-[1.5px] border-white/60 transition-[color,background-color,border-color,translate,opacity] duration-700 hover:border-accent-400 hover:bg-accent-400 hover:text-ink-950 ${
+              book ? "-translate-y-56 opacity-0" : ""
+            }`}
           >
             <ChevronLeft />
           </button>
@@ -258,14 +271,17 @@ export default function Explorer({ children }: { children: React.ReactNode }) {
                 else go(destinations.indexOf(d));
               }}
               aria-current={isActive ? "true" : undefined}
+              style={book ? { transitionDelay: `${k * 45}ms` } : undefined}
               aria-label={
                 isActive && hero ? `Open the ${d.title} tour` : hero ? `Show ${d.title}, ${d.country}` : `${d.title} tour`
               }
-              className={`group relative flex-none overflow-hidden text-left shadow-[0_20px_40px_rgba(0,0,0,.45)] outline-none transition-[outline-color] focus-visible:ring-2 focus-visible:ring-white ${
+              className={`group relative flex-none overflow-hidden text-left shadow-[0_20px_40px_rgba(0,0,0,.45)] outline-none focus-visible:ring-2 focus-visible:ring-white ${
                 hero
                   ? "h-[160px] w-[118px] rounded-xl sm:h-[230px] sm:w-[160px] lg:h-[min(310px,34vh)] lg:w-[min(210px,23vh)] lg:rounded-2xl"
                   : `h-[72px] rounded-xl lg:h-[88px] ${isActive ? "w-[150px] lg:w-[180px]" : "w-[120px] lg:w-[150px]"}`
-              } ${isActive ? "outline-[3px] outline-offset-4 outline-accent-400 outline-solid" : ""}`}
+              } ${isActive ? "outline-[3px] outline-offset-4 outline-accent-400 outline-solid" : ""} ${
+                hero ? "" : "transition-[translate,opacity] duration-700 ease-[cubic-bezier(.5,0,.75,0)]"
+              } ${book ? "-translate-y-56 opacity-0" : ""}`}
             >
               <Image
                 src={d.image.replace("w=2400", "w=600")}

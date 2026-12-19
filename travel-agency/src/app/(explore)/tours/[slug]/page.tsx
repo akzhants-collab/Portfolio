@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import Departures from "@/components/Departures";
 import Gallery from "@/components/Gallery";
@@ -81,7 +82,7 @@ export default async function TourPage({ params }: PageProps<"/tours/[slug]">) {
           </ul>
 
           <div className="rise mt-8" style={delay(5)}>
-            <Departures departures={tour.departures} nights={tour.nights} />
+            <Departures slug={tour.slug} departures={tour.departures} nights={tour.nights} />
           </div>
         </div>
 
@@ -130,12 +131,12 @@ export default async function TourPage({ params }: PageProps<"/tours/[slug]">) {
             Leave a request and a travel expert will call you back within 15 minutes to put together the trip for you.
           </p>
         </div>
-        <button
-          type="button"
+        <Link
+          href={`/request?tour=${tour.slug}`}
           className="rounded-full bg-accent-400 px-8 py-4 text-sm font-bold text-ink-950 transition-colors hover:bg-accent-300 lg:ml-auto"
         >
           Leave a request
-        </button>
+        </Link>
       </section>
     </article>
   );

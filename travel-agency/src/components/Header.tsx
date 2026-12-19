@@ -49,7 +49,7 @@ export default function Header() {
           <SearchIcon />
         </button>
         <Link
-          href="/#request"
+          href="/request"
           className="ml-3 hidden rounded-full bg-accent-400 px-5 py-3 text-[13px] font-bold text-ink-950 transition-colors hover:bg-accent-300 sm:block"
         >
           Leave a request
@@ -91,7 +91,7 @@ export default function Header() {
             ))}
           </nav>
           <Link
-            href="/#request"
+            href="/request"
             onClick={() => setOpen(false)}
             className="mt-auto rounded-full bg-accent-400 py-4 text-center font-bold text-ink-950"
           >
