@@ -68,7 +68,7 @@ export default function Home() {
       {/* Hero */}
       <section className="relative overflow-hidden bg-ink-950 text-white">
         <div className="absolute inset-y-0 right-0 hidden w-[55%] lg:block">
-          <Image src={hero.image} alt={`${hero.brand} ${hero.model}`} fill priority sizes="55vw" className="object-cover" />
+          <Image src={hero.image} alt={`${hero.brand} ${hero.model}`} fill priority sizes="(min-width: 1024px) 55vw, 1px" className="object-cover" />
           <div className="absolute inset-0 bg-gradient-to-r from-ink-950 via-ink-950/40 to-transparent" />
           <div className="absolute inset-0 bg-gradient-to-t from-ink-950/80 via-transparent to-transparent" />
         </div>
@@ -87,7 +87,23 @@ export default function Home() {
             </p>
           </div>
 
-          <div className="mt-10 max-w-3xl">
+          {/* On phones and tablets the photo sits under the headline instead of on the right. */}
+          <div className="relative mt-8 aspect-[16/10] overflow-hidden rounded-3xl sm:aspect-[21/9] lg:hidden">
+            <Image
+              src={hero.image}
+              alt={`${hero.brand} ${hero.model}`}
+              fill
+              priority
+              sizes="(min-width: 1024px) 1px, 100vw"
+              className="object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-ink-950/60 via-transparent to-transparent" />
+            <p className="absolute bottom-4 left-4 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-ink-950">
+              {hero.brand} {hero.model} · ${hero.pricePerDay}/day
+            </p>
+          </div>
+
+          <div className="mt-8 max-w-3xl lg:mt-10">
             <QuickSearch />
           </div>
 
