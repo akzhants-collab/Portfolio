@@ -2,7 +2,7 @@
 
 A travel agency website built with **Next.js 16**, **React 19**, **TypeScript** and **Tailwind CSS 4**.
 
-## Features (stage 1)
+## Features
 
 - **Full-screen destination slider** on the home page with 8 destinations: Italy, Vietnam, Indonesia, Turkey, UAE, Maldives, Thailand and Egypt
 - Background photo cross-fades with a slow zoom, and the title, description and price animate in line by line
@@ -10,6 +10,10 @@ A travel agency website built with **Next.js 16**, **React 19**, **TypeScript** 
 - Autoplay with a timer line, paused on hover or with the pause button
 - Keyboard arrows and swipe on touch screens
 - Responsive layout for mobile, tablet and desktop, with a full-screen mobile menu
+- The current destination stays first in the row, highlighted; clicking it opens the tour
+- **Tour pages** with their own URL (`/tours/rome`, `/tours/bali`, ...): the cards fly up into a strip and the tour details rise in underneath, without reloading the page
+- Tour details: what is included, departure dates with prices and seats left, photo gallery with a full-screen viewer, hotel and a day-by-day itinerary
+- Tour pages are statically generated, with their own title and description for SEO
 - Respects the "reduce motion" system setting
 
 ## Run locally
