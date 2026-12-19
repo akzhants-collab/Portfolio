@@ -56,3 +56,21 @@ export const PauseIcon = (p: P) => (
 export const PlayIcon = (p: P) => (
   <Base {...p} fill="currentColor" stroke="none"><path d="M8 5v14l11-7z" /></Base>
 );
+export const CheckIcon = (p: P) => (
+  <Base {...p}><path d="m5 12 5 5 9-10" /></Base>
+);
+export const PlaneIcon = (p: P) => (
+  <Base {...p}><path d="M10.5 13.5 3 11l1.5-1.5 8 .5 4-4a2 2 0 0 1 3 3l-4 4 .5 8L14.5 22 12 14.5" /></Base>
+);
+export const BedIcon = (p: P) => (
+  <Base {...p}><path d="M3 18V7" /><path d="M3 14h18v4" /><path d="M21 14v-2a3 3 0 0 0-3-3h-7v5" /><circle cx="7" cy="11" r="1.5" /></Base>
+);
+export const MealIcon = (p: P) => (
+  <Base {...p}><path d="M5 3v8a2 2 0 0 0 2 2v8" /><path d="M9 3v8a2 2 0 0 1-2 2" /><path d="M7 3v6" /><path d="M17 21V3c-2 1-3 4-3 7s1 4 3 4" /></Base>
+);
+export const UsersIcon = (p: P) => (
+  <Base {...p}><circle cx="9" cy="8" r="3.5" /><path d="M2.5 20a6.5 6.5 0 0 1 13 0" /><path d="M16 4.5a3.5 3.5 0 0 1 0 7" /><path d="M18 14a6 6 0 0 1 3.5 6" /></Base>
+);
+export const ExpandIcon = (p: P) => (
+  <Base {...p}><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7" /></Base>
+);

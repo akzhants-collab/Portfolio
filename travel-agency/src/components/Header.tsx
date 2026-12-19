@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import Logo from "./Logo";
 import { CloseIcon, MenuIcon, SearchIcon } from "./Icons";
@@ -16,6 +17,8 @@ const links = [
 
 export default function Header() {
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
+  const current = pathname.startsWith("/tours") ? "Tours" : pathname === "/" ? "Home" : "";
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -26,12 +29,12 @@ export default function Header() {
       <div className="flex items-center px-5 py-5 sm:px-8 lg:px-16 lg:py-7">
         <Logo />
         <nav className="ml-auto hidden items-center gap-9 xl:flex" aria-label="Main">
-          {links.map((l, i) => (
+          {links.map((l) => (
             <Link
               key={l.label}
               href={l.href}
               className={`pb-1.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors hover:text-accent-400 ${
-                i === 0 ? "border-b-2 border-accent-400" : "text-white/80"
+                l.label === current ? "border-b-2 border-accent-400" : "text-white/80"
               }`}
             >
               {l.label}
