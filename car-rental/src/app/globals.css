@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-sora), var(--font-inter), ui-sans-serif, sans-serif;
+
+  --color-ink-950: #07090f;
+  --color-ink-900: #0d111b;
+  --color-ink-800: #161c2b;
+  --color-ink-700: #232b3f;
+  --color-accent-300: #fde68a;
+  --color-accent-400: #fbbf24;
+  --color-accent-500: #f59e0b;
+  --color-accent-600: #d97706;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-zinc-50 text-zinc-900 antialiased;
+}
+
+::selection {
+  @apply bg-accent-400 text-ink-950;
+}
+
+.booked-stripes {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgb(244 244 245),
+    rgb(244 244 245) 4px,
+    rgb(228 228 231) 4px,
+    rgb(228 228 231) 8px
+  );
+}
+
+/* Range slider */
+input[type="range"].range {
+  @apply pointer-events-none absolute inset-x-0 h-1.5 w-full appearance-none bg-transparent;
+}
+input[type="range"].range::-webkit-slider-thumb {
+  @apply pointer-events-auto h-5 w-5 cursor-pointer appearance-none rounded-full border-2 border-white bg-ink-900 shadow-md;
+}
+input[type="range"].range::-moz-range-thumb {
+  @apply pointer-events-auto h-5 w-5 cursor-pointer rounded-full border-2 border-white bg-ink-900 shadow-md;
+}
