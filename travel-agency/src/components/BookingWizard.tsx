@@ -164,7 +164,7 @@ export default function BookingWizard({ tour }: { tour: Tour }) {
       <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_380px] xl:gap-8">
         <div key={step} className="glass rise rounded-3xl p-5 sm:p-8" style={{ animationDelay: "120ms" }}>
           {step === 1 && (
-            <div className="grid gap-10 md:grid-cols-2">
+            <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
               <div>
                 <SectionTitle>Choose your dates</SectionTitle>
                 <Calendar tour={tour} selected={depIndex} onSelect={setDepIndex} />

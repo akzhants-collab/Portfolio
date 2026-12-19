@@ -219,7 +219,7 @@ export default function Explorer({ children }: { children: React.ReactNode }) {
         <div
           key={current.slug}
           aria-live={running ? "off" : "polite"}
-          className="absolute inset-x-5 top-[15%] z-10 sm:inset-x-8 lg:left-16 lg:right-auto lg:top-[23%] lg:w-[560px]"
+          className="absolute inset-x-5 top-[15%] z-10 sm:inset-x-8 lg:left-16 lg:right-auto lg:top-[23%] lg:w-[min(560px,42vw)]"
         >
           <TitleBlock d={current} liked={liked.has(current.slug)} onLike={toggleLike} onOpen={() => openTour(current.slug)} />
         </div>
