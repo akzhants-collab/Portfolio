@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-bebas), "Impact", ui-sans-serif, sans-serif;
+
+  --color-ink-950: #07090f;
+  --color-ink-900: #0d111b;
+  --color-ink-800: #161c2b;
+  --color-accent-300: #f8d488;
+  --color-accent-400: #f2b33d;
+  --color-accent-500: #e09a1c;
+}
+
+body {
+  @apply bg-ink-950 text-white antialiased;
+}
+
+::selection {
+  @apply bg-accent-400 text-ink-950;
+}
+
+/* Hero text: each line rises in, one after another */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.rise {
+  animation: rise 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+/* Background photo slowly zooms out after a switch */
+@keyframes kenburns {
+  from {
+    transform: scale(1.12);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+.kenburns {
+  animation: kenburns 9s ease-out both;
+}
+
+/* Autoplay timer line at the top of the hero */
+@keyframes timer {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+.timer {
+  transform-origin: left;
+  animation: timer linear both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise,
+  .kenburns {
+    animation: none;
+  }
+}
