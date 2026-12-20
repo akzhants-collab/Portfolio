@@ -177,6 +177,24 @@ export type Database = {
     };
     Functions: {
       metrics_series: { Args: { period?: Period }; Returns: MetricsPoint[] };
+      create_customer: {
+        Args: {
+          p_name: string; p_email: string; p_company: string; p_country: string; p_country_code: string;
+          p_plan: string; p_interval?: BillingInterval; p_seats?: number; p_start_trial?: boolean; p_notes?: string | null;
+        };
+        Returns: string;
+      };
+      update_customer: {
+        Args: {
+          p_id: string; p_name: string; p_email: string; p_company: string; p_country: string; p_country_code: string;
+          p_notes?: string | null; p_health_score?: number | null;
+        };
+        Returns: undefined;
+      };
+      change_plan: { Args: { p_customer: string; p_plan: string; p_interval: BillingInterval; p_seats: number }; Returns: undefined };
+      activate_subscription: { Args: { p_customer: string }; Returns: undefined };
+      cancel_subscription: { Args: { p_customer: string }; Returns: undefined };
+      reactivate_subscription: { Args: { p_customer: string }; Returns: undefined };
     };
     Enums: {
       billing_interval: BillingInterval;

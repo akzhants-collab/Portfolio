@@ -1,4 +1,4 @@
-import { getSupabase } from "./supabase";
+import { getSupabase } from "./supabase/public";
 import type { Period } from "./database.types";
 
 /** Throws with a readable message when Supabase returns an error. */

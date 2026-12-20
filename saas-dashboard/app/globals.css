@@ -62,7 +62,7 @@ body {
 }
 
 .well {
-  background: var(--well);
+  background-color: var(--well);
 }
 
 .chip {
@@ -96,3 +96,24 @@ body {
   box-shadow: 0 24px 60px rgb(0 0 0 / 0.45);
 }
 [data-theme="dark"] .popover { background: rgb(30 30 34 / 0.97); }
+
+/* Side panel (customer profile and form) */
+@keyframes panel-in { from { opacity: 0; transform: translateX(24px) scale(0.98); } }
+@keyframes fade-in { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .side-panel { animation: none; }
+}
+
+/* Form fields inside glass windows */
+.field {
+  width: 100%;
+  border-radius: 16px;
+  background-color: var(--well);
+  padding: 10px 14px;
+  font-size: 14px;
+  color: #fff;
+  outline: none;
+}
+.field:focus-visible { box-shadow: 0 0 0 2px rgb(255 255 255 / 0.4); }
+.field::placeholder { color: rgb(255 255 255 / 0.5); }
+select.field option { background: #3a3a40; color: #fff; }

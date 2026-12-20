@@ -1,10 +1,10 @@
 import { createClient } from "@supabase/supabase-js";
-import type { Database } from "./database.types";
+import type { Database } from "../database.types";
 
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
 
-/** Supabase client for reading data in Server Components. */
+/** Supabase client without a user session, for reading the public demo data in Server Components. */
 export function getSupabase() {
   if (!url || !key) {
     throw new Error(

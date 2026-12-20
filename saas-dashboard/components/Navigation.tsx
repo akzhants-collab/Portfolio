@@ -1,13 +1,22 @@
 "use client";
 
+import { Suspense } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Icon } from "./icons";
 import { NAV, isActive } from "./nav";
 
+// The current path is only known at request time on dynamic pages (such as a customer profile),
+// so the bars are prerendered with nothing highlighted and the highlight streams in.
+
 /** Floating capsule with icons: left of the window on desktop, bottom bar on phones. */
 export function Rail() {
-  const pathname = usePathname();
+  return <Suspense fallback={<RailView pathname="" />}><LiveRail /></Suspense>;
+}
+function LiveRail() {
+  return <RailView pathname={usePathname()} />;
+}
+function RailView({ pathname }: { pathname: string }) {
   return (
     <nav aria-label="Main"
          className="glass fixed inset-x-4 bottom-4 z-30 flex justify-around rounded-[32px] p-2
@@ -29,7 +38,12 @@ export function Rail() {
 
 /** Pill-shaped tab bar under the window (visionOS "ornament"). Desktop only. */
 export function TabBar() {
-  const pathname = usePathname();
+  return <Suspense fallback={<TabBarView pathname="" />}><LiveTabBar /></Suspense>;
+}
+function LiveTabBar() {
+  return <TabBarView pathname={usePathname()} />;
+}
+function TabBarView({ pathname }: { pathname: string }) {
   return (
     <nav aria-label="Sections" className="glass mx-auto mt-5 hidden w-fit items-center gap-1 rounded-full p-1.5 lg:flex">
       {NAV.slice(0, 5).map((item) => {
