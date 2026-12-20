@@ -132,6 +132,29 @@ export type CohortRetention = {
 };
 export type TrialFunnel = { month: string; trials: number; converted: number };
 
+export type PaymentFeedItem = Pick<
+  Payment,
+  "id" | "invoice_number" | "amount_cents" | "currency" | "status" | "method" | "description" | "created_at"
+> & {
+  customer_id: string;
+  customer_name: string;
+  company: string;
+  email: string;
+  avatar_url: string | null;
+  country_code: string;
+  plan_name: string | null;
+};
+
+export type MetricsPoint = {
+  at: string;
+  mrr_cents: number;
+  paying_customers: number;
+  new_customers: number;
+  churned_customers: number;
+};
+
+export type Period = "7d" | "30d" | "90d" | "12m";
+
 export type Database = {
   public: {
     Tables: {
@@ -150,8 +173,11 @@ export type Database = {
       revenue_by_country: View<RevenueByCountry>;
       cohort_retention: View<CohortRetention>;
       trial_funnel: View<TrialFunnel>;
+      payment_feed: View<PaymentFeedItem>;
     };
-    Functions: { [_ in never]: never };
+    Functions: {
+      metrics_series: { Args: { period?: Period }; Returns: MetricsPoint[] };
+    };
     Enums: {
       billing_interval: BillingInterval;
       subscription_status: SubscriptionStatus;
