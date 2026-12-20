@@ -8,6 +8,7 @@ import { PlansRing } from "@/components/overview/PlansRing";
 import { RecentPayments } from "@/components/overview/RecentPayments";
 import { TopCountries } from "@/components/overview/TopCountries";
 import { Icon } from "@/components/icons";
+import { DataError } from "@/components/DataError";
 import {
   PERIODS, getMetrics, getMrrByMonth, getPlanBreakdown, getRecentPayments, getTopCountries, parsePeriod,
 } from "@/lib/queries";
@@ -43,13 +44,19 @@ async function Overview({ searchParams }: { searchParams: Search }) {
   const period = parsePeriod((await searchParams).period);
   const periodName = PERIODS.find((p) => p.id === period)!.long;
 
-  const [{ current, previous }, plans, countries, payments, months] = await Promise.all([
-    getMetrics(period),
-    getPlanBreakdown(),
-    getTopCountries(5),
-    getRecentPayments(5),
-    getMrrByMonth(13),
-  ]);
+  let data;
+  try {
+    data = await Promise.all([
+      getMetrics(period),
+      getPlanBreakdown(),
+      getTopCountries(5),
+      getRecentPayments(5),
+      getMrrByMonth(13),
+    ]);
+  } catch (e) {
+    return <DataError error={e} />;
+  }
+  const [{ current, previous }, plans, countries, payments, months] = data;
 
   const now = current[current.length - 1];
   const start = current[0];
