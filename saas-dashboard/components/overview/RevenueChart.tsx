@@ -9,7 +9,7 @@ const H = 230, LEFT = 52, BOTTOM = 26, TOP = 10;
 const fmtAxis = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", notation: "compact", maximumFractionDigits: 0 });
 const fmtValue = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
 
-function niceTicks(min: number, max: number, count = 4) {
+export function niceTicks(min: number, max: number, count = 4) {
   const raw = (max - min) / count;
   const mag = 10 ** Math.floor(Math.log10(raw));
   const step = [1, 2, 2.5, 5, 10].map((m) => m * mag).find((s) => s >= raw) ?? raw;

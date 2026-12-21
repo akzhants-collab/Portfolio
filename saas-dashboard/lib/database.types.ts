@@ -195,6 +195,8 @@ export type Database = {
       activate_subscription: { Args: { p_customer: string }; Returns: undefined };
       cancel_subscription: { Args: { p_customer: string }; Returns: undefined };
       reactivate_subscription: { Args: { p_customer: string }; Returns: undefined };
+      refund_payment: { Args: { p_payment: string }; Returns: undefined };
+      retry_payment: { Args: { p_payment: string }; Returns: undefined };
     };
     Enums: {
       billing_interval: BillingInterval;

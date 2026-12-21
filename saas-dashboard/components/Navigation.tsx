@@ -46,7 +46,7 @@ function LiveTabBar() {
 function TabBarView({ pathname }: { pathname: string }) {
   return (
     <nav aria-label="Sections" className="glass mx-auto mt-5 hidden w-fit items-center gap-1 rounded-full p-1.5 lg:flex">
-      {NAV.slice(0, 5).map((item) => {
+      {NAV.filter((item) => item.href !== "/settings").map((item) => {
         const on = isActive(pathname, item.href);
         return (
           <Link key={item.href} href={item.href} aria-current={on ? "page" : undefined}

@@ -3,11 +3,13 @@
 A subscription analytics dashboard in the style of Apple visionOS: frosted glass windows over a blurred room, a floating icon rail and a tab bar.
 Built with **Next.js 16**, **React 19**, **TypeScript**, **Tailwind CSS 4** and **Supabase** (Postgres).
 
-> Work in progress. Stage 3 of 5: Overview and Customers.
+> Work in progress. Stage 4 of 5: all dashboard pages are done; sign-in polish and deployment come next.
 
 ![Overview](docs/overview.jpg)
 
 ![Customers](docs/customers.jpg)
+
+![Revenue](docs/revenue.jpg)
 
 ## Features so far
 
@@ -21,6 +23,10 @@ Built with **Next.js 16**, **React 19**, **TypeScript**, **Tailwind CSS 4** and 
 - **Customers**: search by name, company or email, status tabs with counts (paying, trial, at risk, past due, canceled), plan and country filters, sortable columns and pages. Everything is kept in the URL
 - **Customer profile** in a second glass window next to the list: MRR, lifetime value, health, subscription, payment history and an activity timeline
 - **Add and edit customers**: start with a 14-day trial or a paid plan, change plan, billing or seats (upgrades and downgrades are recorded as revenue events), start a paid plan, cancel, reactivate or delete, each with a confirmation step
+- **Revenue**: MRR movements by month (new, expansion, contraction, churn and the net change) in one chart with a tooltip, cash collected, net revenue retention, quick ratio and a month-by-month table
+- **Payments**: every invoice with status tabs, search, payment method and date range filters, this month's collected, refunded and failed amounts, and refund or retry for signed-in users
+- **Subscriptions**: customers by status, MRR per plan, monthly vs yearly billing, trial conversion by month, trials ending soon, upcoming renewals and past-due accounts
+- **Reports**: a cohort retention heatmap, revenue by country, and CSV exports of customers, payments and MRR
 - **Demo sign-in** with Supabase Auth: visitors can look around, signed-in users can make changes
 - Loading skeletons while data streams in, and a friendly error screen if the database can't be reached
 
@@ -36,7 +42,7 @@ All data lives in Supabase Postgres. The schema is in [`supabase/migrations`](su
 | `payments` | Every charge with an invoice number: paid, failed or refunded |
 | `subscription_events` | Revenue movements: new, upgrade, downgrade, churn, reactivation, with the change in MRR |
 
-Changes go through database functions (`create_customer`, `update_customer`, `change_plan`, `activate_subscription`, `cancel_subscription`, `reactivate_subscription`) so that invoices and revenue events are written together with the change. They run with the caller's rights, so only signed-in users can use them.
+Changes go through database functions (`create_customer`, `update_customer`, `change_plan`, `activate_subscription`, `cancel_subscription`, `reactivate_subscription`) so that invoices and revenue events are written together with the change. Payments can be refunded or retried with `refund_payment` and `retry_payment`. They run with the caller's rights, so only signed-in users can use them.
 
 `metrics_series(period)` returns MRR and customer counts at evenly spaced points for the Overview, and `payment_feed` joins payments with customers and plans.
 Reporting views compute the numbers on the dashboard inside the database:

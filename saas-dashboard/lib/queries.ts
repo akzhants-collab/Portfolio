@@ -76,3 +76,20 @@ export async function getMrrByMonth(months = 12) {
   );
   return rows.reverse();
 }
+
+/** Retention of the last `cohorts` monthly cohorts */
+export async function getCohorts(cohorts = 12) {
+  const db = getSupabase();
+  const from = new Date();
+  from.setUTCDate(1);
+  from.setUTCMonth(from.getUTCMonth() - (cohorts - 1));
+  return must(
+    await db.from("cohort_retention").select("*").gte("cohort", from.toISOString().slice(0, 10)).order("cohort").order("month_number"),
+    "cohort retention",
+  );
+}
+
+export async function getAllCountries() {
+  const db = getSupabase();
+  return must(await db.from("revenue_by_country").select("*").order("mrr_cents", { ascending: false }), "countries");
+}

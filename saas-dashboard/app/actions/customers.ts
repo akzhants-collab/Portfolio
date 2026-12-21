@@ -1,6 +1,7 @@
 "use server";
 
 import { redirect } from "next/navigation";
+import { revalidatePath } from "next/cache";
 import { getUser, getUserSupabase } from "@/lib/supabase/server";
 import { COUNTRIES } from "@/lib/countries";
 
@@ -74,7 +75,7 @@ export async function saveCustomer(_: FormState, form: FormData): Promise<FormSt
   redirect(`/customers/${id}${listSearch(form.get("back"))}`);
 }
 
-export type ActionState = { error?: string };
+export type ActionState = { error?: string; done?: boolean };
 
 /** Subscription changes and deleting, from the customer profile */
 export async function customerAction(_: ActionState, form: FormData): Promise<ActionState> {
@@ -98,4 +99,18 @@ export async function customerAction(_: ActionState, form: FormData): Promise<Ac
   const { error } = await db.rpc(fn, { p_customer: id });
   if (error) return { error: explain(error.message) };
   redirect(`/customers/${id}${back}`);
+}
+
+/** Refund a paid payment or charge a failed one again, from the Payments page */
+export async function paymentAction(_: ActionState, form: FormData): Promise<ActionState> {
+  if (!(await getUser())) return { error: "Sign in to make changes." };
+  const id = String(form.get("id") ?? "");
+  const action = String(form.get("action") ?? "");
+  const fn = action === "refund" ? "refund_payment" : action === "retry" ? "retry_payment" : null;
+  if (!fn) return { error: "Unknown action." };
+  const db = await getUserSupabase();
+  const { error } = await db.rpc(fn, { p_payment: id });
+  if (error) return { error: explain(error.message) };
+  revalidatePath("/", "layout");
+  return { done: true };
 }

@@ -145,3 +145,32 @@ export async function getCustomerHistory(id: string) {
   if (events.error) throw new Error(`Could not load history: ${events.error.message}`);
   return { payments: payments.data ?? [], events: events.data ?? [] };
 }
+
+/** Paying customers on monthly and on yearly billing */
+export async function countByInterval() {
+  const db = getSupabase();
+  const head = (interval: "month" | "year") =>
+    db.from("customer_overview").select("id", { count: "exact", head: true }).in("status", ["active", "past_due"]).eq("billing_interval", interval);
+  const [m, y] = await Promise.all([head("month"), head("year")]);
+  if (m.error || y.error) throw new Error(`Could not count billing intervals: ${(m.error ?? y.error)!.message}`);
+  return { month: m.count ?? 0, year: y.count ?? 0 };
+}
+
+/** Customers ordered by an upcoming date: trials that end soon, renewals, or past-due accounts */
+export async function upcoming(kind: "trial" | "renewal" | "past_due", limit = 6) {
+  const db = getSupabase();
+  let req = db.from("customer_overview").select("*");
+  if (kind === "trial") req = req.eq("status", "trialing").order("trial_ends_at", { ascending: true });
+  else if (kind === "renewal") req = req.eq("status", "active").gte("current_period_end", new Date().toISOString()).order("current_period_end", { ascending: true });
+  else req = req.eq("status", "past_due").order("mrr_cents", { ascending: false });
+  const { data, error } = await req.limit(limit);
+  if (error) throw new Error(`Could not load subscriptions: ${error.message}`);
+  return data ?? [];
+}
+
+export async function getTrialFunnel(months = 12) {
+  const db = getSupabase();
+  const { data, error } = await db.from("trial_funnel").select("*").order("month", { ascending: false }).limit(months);
+  if (error) throw new Error(`Could not load trials: ${error.message}`);
+  return (data ?? []).reverse();
+}

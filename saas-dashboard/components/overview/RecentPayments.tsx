@@ -10,7 +10,7 @@ export function RecentPayments({ payments }: { payments: PaymentFeedItem[] }) {
     <div className="card p-4 sm:px-5">
       <div className="mb-1 flex items-center">
         <h2 className="text-[15px] font-semibold">Recent transactions</h2>
-        <Link href="/revenue" className="ml-auto flex items-center text-sm text-white/80 hover:text-white">
+        <Link href="/payments" className="ml-auto flex items-center text-sm text-white/80 hover:text-white">
           View all <Icon name="chevron" width={16} height={16} />
         </Link>
       </div>
