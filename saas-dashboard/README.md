@@ -3,7 +3,7 @@
 A subscription analytics dashboard in the style of Apple visionOS: frosted glass windows over a blurred room, a floating icon rail and a tab bar.
 Built with **Next.js 16**, **React 19**, **TypeScript**, **Tailwind CSS 4** and **Supabase** (Postgres).
 
-> Work in progress. Stage 4 of 5: all dashboard pages are done; sign-in polish and deployment come next.
+**Demo account:** `demo@metrica.app` / `metrica-demo`. Anyone can look around; signing in lets you add, edit and delete data. The demo data is generated again every night.
 
 ![Overview](docs/overview.jpg)
 
@@ -11,7 +11,7 @@ Built with **Next.js 16**, **React 19**, **TypeScript**, **Tailwind CSS 4** and 
 
 ![Revenue](docs/revenue.jpg)
 
-## Features so far
+## Features
 
 - **visionOS-style interface**: a frosted glass window over a blurred office photo, a floating icon rail, and a pill tab bar under the window. On phones the rail becomes a floating bottom bar
 - **Light and dark glass**, remembered between visits and applied before the first paint
@@ -27,6 +27,8 @@ Built with **Next.js 16**, **React 19**, **TypeScript**, **Tailwind CSS 4** and 
 - **Payments**: every invoice with status tabs, search, payment method and date range filters, this month's collected, refunded and failed amounts, and refund or retry for signed-in users
 - **Subscriptions**: customers by status, MRR per plan, monthly vs yearly billing, trial conversion by month, trials ending soon, upcoming renewals and past-due accounts
 - **Reports**: a cohort retention heatmap, revenue by country, and CSV exports of customers, payments and MRR
+- **Settings**: account, light or dark glass, plans and prices, and a button that generates the demo data again
+- Works on phones: the icon rail becomes a bottom bar, tables drop less important columns, and the profile and forms open full screen
 - **Demo sign-in** with Supabase Auth: visitors can look around, signed-in users can make changes
 - Loading skeletons while data streams in, and a friendly error screen if the database can't be reached
 
@@ -58,6 +60,7 @@ Running it again starts over.
 
 1. Create a project at [supabase.com](https://supabase.com).
 2. Open **SQL Editor → New query**, paste [`supabase/setup.sql`](supabase/setup.sql) and press **Run**. It runs every file in `supabase/migrations` in order.
+   It also schedules a nightly reset of the demo data with `pg_cron` (Supabase has it built in), so the numbers always run up to today and changes made by visitors are cleared.
 3. Create the demo user in **Authentication → Users → Add user**: `demo@metrica.app`, password `metrica-demo`, with **Auto Confirm User** on.
 4. Copy `.env.example` to `.env.local` and fill in the Project URL and publishable key from **Project Settings → API**.
 5. Run the app:
@@ -68,3 +71,9 @@ npm run dev
 ```
 
 Open http://localhost:3000.
+
+## Deploy on Vercel
+
+1. Import the repository in Vercel and set **Root Directory** to `saas-dashboard`.
+2. Add the environment variables `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` (the same values as in `.env.local`).
+3. Deploy. Nothing else is needed: sign-in uses email and password, so no redirect URLs have to be set in Supabase.

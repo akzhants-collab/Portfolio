@@ -25,9 +25,10 @@ export function PageHeader({ title, children }: { title: string; children?: Reac
                className="w-full bg-transparent text-white placeholder:text-white/60 focus:outline-none" />
       </form>
 
-      <div className="ml-auto flex items-center gap-2.5">
+      <div className="ml-auto flex items-center gap-2 sm:gap-2.5">
         {children}
-        <ThemeToggle />
+        {/* On phones the theme switch lives in Settings, to keep the header on one row */}
+        <div className="hidden sm:block"><ThemeToggle compact /></div>
         <Suspense fallback={<span className="size-10 rounded-full bg-white/12" />}>
           <Notifications />
         </Suspense>

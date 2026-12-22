@@ -123,7 +123,7 @@ async function Countries() {
           <tr className="text-right text-xs text-white/60">
             <th className="py-2 text-left font-medium">Country</th>
             <th className="hidden py-2 font-medium sm:table-cell"><span className="sr-only">Share</span></th>
-            <th className="py-2 font-medium">Customers</th>
+            <th className="py-2 pl-3 font-medium">Customers</th>
             <th className="py-2 font-medium">MRR</th>
             <th className="py-2 font-medium">Share</th>
           </tr>
@@ -137,9 +137,9 @@ async function Countries() {
                   <div className="h-full rounded-full bg-white/80" style={{ width: `${(100 * r.mrr_cents) / max}%` }} />
                 </div>
               </td>
-              <td className="py-2 text-white/75">{count(r.customers)}</td>
-              <td className="py-2 font-semibold">{money(r.mrr_cents)}</td>
-              <td className="py-2 text-white/65">{total ? ((100 * r.mrr_cents) / total).toFixed(1) : "0"}%</td>
+              <td className="py-2 pl-3 text-white/75">{count(r.customers)}</td>
+              <td className="py-2 pl-3 font-semibold">{money(r.mrr_cents)}</td>
+              <td className="py-2 pl-3 text-white/65">{total ? ((100 * r.mrr_cents) / total).toFixed(1) : "0"}%</td>
             </tr>
           ))}
         </tbody>

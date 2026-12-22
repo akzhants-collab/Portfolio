@@ -17,9 +17,9 @@ export function PlansRing({ plans }: { plans: PlanBreakdown[] }) {
   const starts = plans.map((_, i) => plans.slice(0, i).reduce((sum, p) => sum + (p.customers / total) * c, 0));
 
   return (
-    <div className="flex items-center gap-5">
+    <div className="flex items-center gap-5 lg:max-xl:gap-3.5">
       <div className="relative shrink-0">
-        <svg viewBox="0 0 160 160" className="size-32 sm:size-36 2xl:size-40" role="img" aria-label="Customers by plan">
+        <svg viewBox="0 0 160 160" className="size-32 sm:size-36 lg:max-xl:size-28 2xl:size-40" role="img" aria-label="Customers by plan">
           <circle r={r} cx={80} cy={80} fill="none" stroke="rgb(0 0 0 / 0.15)" strokeWidth={16} />
           {plans.map((p, i) => {
             const len = (p.customers / total) * c;
@@ -37,11 +37,11 @@ export function PlansRing({ plans }: { plans: PlanBreakdown[] }) {
           </div>
         </div>
       </div>
-      <ul className="w-full flex-1 space-y-2.5 text-sm">
+      <ul className="min-w-0 flex-1 space-y-2.5 text-sm">
         {plans.map((p) => (
           <li key={p.plan_id} className="flex items-center gap-2.5" title={`${p.name}: ${count(p.customers)} customers, ${money(p.mrr_cents)} MRR`}>
             <span className="size-2.5 shrink-0 rounded-full" style={{ background: PLAN_COLORS[p.plan_id] }} />
-            <span className="flex-1">{p.name}</span>
+            <span className="min-w-0 flex-1 truncate">{p.name}</span>
             <span className="text-white/60 max-sm:hidden lg:max-2xl:hidden">{money(p.mrr_cents)}</span>
             <b className="w-10 text-right">{total ? Math.round((p.customers / total) * 100) : 0}%</b>
           </li>

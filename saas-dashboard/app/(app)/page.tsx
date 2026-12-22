@@ -25,8 +25,8 @@ export default function OverviewPage({ searchParams }: PageProps<"/">) {
           <Tabs searchParams={searchParams} />
         </Suspense>
         <Link href="/reports"
-              className="hidden items-center gap-1.5 rounded-full bg-accent px-4 py-2.5 text-sm font-semibold whitespace-nowrap hover:brightness-110 md:flex">
-          <Icon name="plus" width={16} height={16} strokeWidth={2.4} /> New report
+              className="hidden items-center gap-1.5 rounded-full bg-accent px-4 py-2.5 text-sm font-semibold whitespace-nowrap hover:brightness-110 xl:flex">
+          <Icon name="doc" width={16} height={16} /> Reports
         </Link>
       </PageHeader>
       <Suspense fallback={<OverviewSkeleton />}>

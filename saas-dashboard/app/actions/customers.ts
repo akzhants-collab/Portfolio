@@ -114,3 +114,13 @@ export async function paymentAction(_: ActionState, form: FormData): Promise<Act
   revalidatePath("/", "layout");
   return { done: true };
 }
+
+/** Generate the demo data again, from Settings */
+export async function resetDemo(): Promise<ActionState> {
+  if (!(await getUser())) return { error: "Sign in to reset the demo data." };
+  const db = await getUserSupabase();
+  const { error } = await db.rpc("reset_demo_data");
+  if (error) return { error: explain(error.message) };
+  revalidatePath("/", "layout");
+  return { done: true };
+}
