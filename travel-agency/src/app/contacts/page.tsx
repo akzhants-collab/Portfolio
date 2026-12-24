@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import ContactForm from "@/components/ContactForm";
 import Footer from "@/components/Footer";
 import PageHero from "@/components/PageHero";
+import { SHOWCASE } from "@/lib/showcase";
 
 export const metadata: Metadata = {
   title: "Contacts",
@@ -9,10 +10,10 @@ export const metadata: Metadata = {
 };
 
 const CARDS = [
-  { label: "Phone", value: "+7 727 300 40 50", note: "Every day, 9:00 – 21:00" },
-  { label: "Email", value: "hello@wayfare.travel", note: "We reply within 2 hours" },
+  { label: "Phone", value: SHOWCASE ? "Demo number" : "+7 727 300 40 50", note: "Every day, 9:00 – 21:00" },
+  { label: "Email", value: SHOWCASE ? "Demo inbox" : "hello@wayfare.travel", note: "We reply within 2 hours" },
   { label: "Office", value: "Abay Ave 10, Almaty", note: "Mon – Sat, 10:00 – 19:00" },
-  { label: "On a trip?", value: "+7 701 300 40 50", note: "24/7 line for travelers" },
+  { label: "On a trip?", value: SHOWCASE ? "Demo line" : "+7 701 300 40 50", note: "24/7 line for travelers" },
 ];
 
 const MESSENGERS = [
@@ -72,14 +73,14 @@ export default function ContactsPage() {
           <ContactForm />
         </div>
 
-        <div className="mt-6 flex flex-wrap items-center gap-3">
+        {!SHOWCASE && <div className="mt-6 flex flex-wrap items-center gap-3">
           <span className="mr-2 text-white/70">Or message us:</span>
           {MESSENGERS.map((m) => (
             <span key={m.name} className={`rounded-full px-5 py-3 text-sm font-semibold ${m.color}`}>
               {m.name}
             </span>
           ))}
-        </div>
+        </div>}
 
         <h2 id="faq" className="mt-20 scroll-mt-24 font-display text-5xl lg:text-6xl">
           Questions and answers
