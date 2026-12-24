@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
+import { SHOWCASE } from "@/lib/showcase";
 import Logo from "./Logo";
 import { MenuIcon, PhoneIcon, XIcon } from "./Icons";
 
@@ -47,12 +48,12 @@ export default function Header() {
         </nav>
 
         <div className="hidden items-center gap-4 md:flex">
-          <a
+          {!SHOWCASE && <a
             href="tel:+15550142020"
             className={`flex items-center gap-2 text-sm font-medium ${dark ? "text-zinc-300" : "text-zinc-600"}`}
           >
             <PhoneIcon width={16} height={16} /> +1 555 014 2020
-          </a>
+          </a>}
           <Link
             href="/cars"
             className="rounded-full bg-accent-400 px-5 py-2.5 text-sm font-semibold text-ink-950 transition hover:bg-accent-300"

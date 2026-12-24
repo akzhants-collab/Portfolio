@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { SHOWCASE } from "@/lib/showcase";
 import Logo from "./Logo";
 
 const columns = [
@@ -47,8 +48,8 @@ export default function Footer() {
         ))}
         <div className="text-sm">
           <p className="mb-4 text-xs font-semibold uppercase tracking-[0.14em] text-white/50">Contact</p>
-          <p className="text-white/80">+7 727 300 40 50</p>
-          <p className="mt-1.5 text-white/80">hello@wayfare.travel</p>
+          {!SHOWCASE && <p className="text-white/80">+7 727 300 40 50</p>}
+          {!SHOWCASE && <p className="mt-1.5 text-white/80">hello@wayfare.travel</p>}
           <p className="mt-1.5 text-white/60">Every day, 9:00 – 21:00</p>
         </div>
       </div>

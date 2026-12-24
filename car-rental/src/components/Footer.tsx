@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { SHOWCASE } from "@/lib/showcase";
 import Logo from "./Logo";
 import { CAR_CLASSES } from "@/data/cars";
 
@@ -33,8 +34,8 @@ export default function Footer() {
         <div>
           <h3 className="text-sm font-semibold text-white">Contact</h3>
           <ul className="mt-4 space-y-2 text-sm">
-            <li>+1 555 014 2020</li>
-            <li>hello@velora.example</li>
+            {!SHOWCASE && <li>+1 555 014 2020</li>}
+            {!SHOWCASE && <li>hello@velora.example</li>}
             <li>Open daily, 7:00 – 23:00</li>
           </ul>
         </div>
